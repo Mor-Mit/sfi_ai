@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ממשק סדנה: תשתית נתונים ו-AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&family=Heebo:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Assistant', sans-serif; background-color: #f1f5f9; }
+        h1, h2, h3 { font-family: 'Heebo', sans-serif; }
+        .navy-bg { background-color: #001f3f; }
+        .mint-text { color: #11CAA0; }
+        .mint-bg { background-color: #11CAA0; }
+        .step-hidden { display: none; }
+        .active-step-tab { border-bottom: 4px solid #11CAA0; color: #11CAA0; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header -->
+    <header class="navy-bg text-white p-6 shadow-xl">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-black mint-text leading-none">Workshop Tool</h1>
+                <p class="text-sm opacity-70 mt-1 uppercase tracking-widest">Data Infrastructure & AI 2026</p>
+            </div>
+            <div class="text-left">
+                <img src="https://www.nova.org.il/wp-content/uploads/2021/04/Nova-Logo-White.png" alt="Logo" class="h-10 opacity-80" onerror="this.style.display='none'">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto my-10 p-4">
+        
+        <!-- Navigation Stepper -->
+        <nav class="flex border-b border-slate-300 mb-8 bg-white rounded-t-xl overflow-hidden shadow-sm">
+            <button onclick="showStep(1)" id="tab-1" class="flex-1 py-4 font-bold active-step-tab transition-all hover:bg-slate-50">
+                <span class="block text-xs opacity-50">שלב 1</span>
+                הגדרת נושא
+            </button>
+            <button onclick="showStep(2)" id="tab-2" class="flex-1 py-4 font-bold text-slate-400 transition-all hover:bg-slate-50 border-r border-slate-100">
+                <span class="block text-xs opacity-50">שלב 2</span>
+                ייעוץ אסטרטגי
+            </button>
+            <button onclick="showStep(3)" id="tab-3" class="flex-1 py-4 font-bold text-slate-400 transition-all hover:bg-slate-50 border-r border-slate-100">
+                <span class="block text-xs opacity-50">שלב 3</span>
+                המהנדס הטכני
+            </button>
+            <button onclick="showStep(4)" id="tab-4" class="flex-1 py-4 font-bold text-slate-400 transition-all hover:bg-slate-50 border-r border-slate-100">
+                <span class="block text-xs opacity-50">שלב 4</span>
+                סיכום וייצוא
+            </button>
+        </nav>
+
+        <!-- Step 1 Content -->
+        <section id="step-1" class="bg-white rounded-b-xl shadow-lg p-8">
+            <div class="flex items-start gap-6">
+                <div class="hidden md:flex mint-bg text-navy rounded-full w-12 h-12 items-center justify-center font-black shrink-0 shadow-lg">1</div>
+                <div class="flex-grow">
+                    <h2 class="text-2xl font-bold mb-2">במה אנחנו עסוקים?</h2>
+                    <p class="text-slate-500 mb-6 font-medium">הגדירו את עולם התוכן שלכם כדי שה-AI יוכל לתת תשובות מדויקות.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-bold mb-2 text-navy text-sm">נושא המדידה / הפרויקט:</label>
+                            <input type="text" id="input-topic" oninput="updatePrompts()" class="w-full p-3 border-2 border-slate-200 rounded-lg focus:border-mint-bg outline-none transition-all" placeholder="למשל: ליווי נוער בסיכון בתחומי תעסוקה">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-2 text-navy text-sm">טווח הזמן למדידה:</label>
+                            <input type="text" id="input-time" oninput="updatePrompts()" class="w-full p-3 border-2 border-slate-200 rounded-lg focus:border-mint-bg outline-none transition-all" placeholder="למשל: שנת הלימודים תשפ'ה">
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-end">
+                        <button onclick="showStep(2)" class="navy-bg text-white px-8 py-3 rounded-lg font-bold hover:opacity-90 shadow-lg flex items-center gap-2">
+                            המשך לשלב הבא
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2 Content -->
+        <section id="step-2" class="step-hidden bg-white rounded-b-xl shadow-lg p-8">
+            <div class="flex items-start gap-6">
+                <div class="hidden md:flex mint-bg text-navy rounded-full w-12 h-12 items-center justify-center font-black shrink-0 shadow-lg">2</div>
+                <div class="flex-grow">
+                    <h2 class="text-2xl font-bold mb-2">ייעוץ אסטרטגי: מודל לוגי ו-KPIs</h2>
+                    <p class="text-slate-500 mb-6 font-medium">עכשיו נפנה ל-Gem ה"אדריכל האסטרטגי" שבניתם בשלב הראשון של המצגת.</p>
+                    
+                    <div class="bg-slate-900 text-white rounded-xl p-6 relative overflow-hidden mb-8 border-r-8 border-mint-bg">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-robot mint-text"></i>
+                                העתיקו את הפרומפט ל-Gemini:
+                            </h3>
+                            <button onclick="copyPrompt('prompt-1')" class="bg-white/10 hover:bg-white/20 text-xs px-3 py-1 rounded transition-all flex items-center gap-1 border border-white/20">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copy-text-1">העתק</span>
+                            </button>
+                        </div>
+                        <p id="prompt-1" class="font-mono text-sm opacity-90 leading-relaxed italic">
+                            אני בונה מערך נתונים בנושא [הנושא] עבור [הזמן]. בצע מחקר עומק קצר והצע לי מהן 3 שאלות המחקר האבחוניות (למה משהו קורה?) שהכי חשוב לי לענות עליהן, ומה הישות הנכונה ביותר למדידה.
+                        </p>
+                    </div>
+
+                    <div class="bg-amber-50 border-r-4 border-amber-400 p-4 rounded-lg flex gap-4 items-center">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-2xl"></i>
+                        <p class="text-sm"><strong>טיפ:</strong> וודאו שאתם מדביקים את זה בתוך ה-Gem הספציפי שקיבל את ההוראות של האדריכל האסטרטגי.</p>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button onclick="showStep(1)" class="text-slate-400 font-bold hover:text-navy">חזרה</button>
+                        <button onclick="showStep(3)" class="navy-bg text-white px-8 py-3 rounded-lg font-bold hover:opacity-90 shadow-lg">המשך למהנדס הנתונים</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3 Content -->
+        <section id="step-3" class="step-hidden bg-white rounded-b-xl shadow-lg p-8">
+            <div class="flex items-start gap-6">
+                <div class="hidden md:flex mint-bg text-navy rounded-full w-12 h-12 items-center justify-center font-black shrink-0 shadow-lg">3</div>
+                <div class="flex-grow">
+                    <h2 class="text-2xl font-bold mb-2">בניית ה"מחסן" הטכני</h2>
+                    <p class="text-slate-500 mb-6 font-medium">כעת נעבור ל-Gem "מהנדס הנתונים" כדי לייצר את מילון הנתונים.</p>
+                    
+                    <div class="bg-slate-900 text-white rounded-xl p-6 relative overflow-hidden mb-8 border-r-8 border-mint-bg">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-code mint-text"></i>
+                                הפרומפט למהנדס הנתונים:
+                            </h3>
+                            <button onclick="copyPrompt('prompt-2')" class="bg-white/10 hover:bg-white/20 text-xs px-3 py-1 rounded transition-all border border-white/20">העתק</button>
+                        </div>
+                        <p id="prompt-2" class="font-mono text-sm opacity-90 leading-relaxed italic">
+                            בנה לי מילון נתונים (Data Dictionary) עבור 6 נקודות המידע שבחרנו. לכל שדה הגדר: שם טכני (באנגלית), סוג נתון (מספר/תאריך/טקסט), ורשימת ערכים סגורה (Drop-down) במידת האפשר. וודא שאנחנו מנרמלים את הנתונים לפי הצורך.
+                        </p>
+                    </div>
+
+                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">
+                        <i class="fa-solid fa-plane-up text-4xl mb-4 opacity-20"></i>
+                        <h4 class="font-bold text-navy mb-2">עצור! בדיקת הטיית ההישרדות</h4>
+                        <p class="text-sm text-slate-500 max-w-lg mx-auto">
+                            הסתכלו על שדות הנתונים שלכם. האם הם כוללים נתונים רק על אלו ש"שרדו" את התכנית? איך תדעו למה אחרים נשרו אם אין לכם שדה עבורם?
+                        </p>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button onclick="showStep(2)" class="text-slate-400 font-bold hover:text-navy">חזרה</button>
+                        <button onclick="showStep(4)" class="navy-bg text-white px-8 py-3 rounded-lg font-bold hover:opacity-90 shadow-lg">לסיכום התרגול</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4 Content -->
+        <section id="step-4" class="step-hidden bg-white rounded-b-xl shadow-lg p-8 text-center">
+            <div class="mb-10">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
+                    <i class="fa-solid fa-circle-check text-4xl text-green-500"></i>
+                </div>
+                <h2 class="text-3xl font-black text-navy mb-4">כל הכבוד! סיימתם את שלב התכנון.</h2>
+                <p class="text-lg text-slate-500 max-w-2xl mx-auto">
+                    יש לכם כעת תשתית נתונים חכמה, מבוססת AI, שמוכנה לאיסוף מידע איכותי שיאפשר ניתוח עומק אמיתי בסוף השנה.
+                </p>
+            </div>
+
+            <div class="bg-ice rounded-xl p-8 border border-slate-200 text-right">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-list-ul mint-text"></i>
+                    מה השגנו היום?
+                </h3>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-check text-green-500"></i>
+                        <span>משימת מדידה מזוקקת (מהשאלה ל-ToC).</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-check text-green-500"></i>
+                        <span>מילון נתונים טכני מסודר.</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-check text-green-500"></i>
+                        <span>שני שותפי עבודה (Gems) שימשיכו איתכם לאורך השנה.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mt-12">
+                <button onclick="window.print()" class="text-navy font-bold flex items-center gap-2 mx-auto hover:underline">
+                    <i class="fa-solid fa-print"></i>
+                    הדפסת סיכום הסדנה
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 text-slate-400 text-sm">
+        SFI | נובה מידות - אוריינות נתונים בעידן ה-AI &copy; 2026
+    </footer>
+
+    <script>
+        function showStep(stepNum) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(s => s.classList.add('step-hidden'));
+            // Show active section
+            document.getElementById('step-' + stepNum).classList.remove('step-hidden');
+            
+            // Update tabs
+            document.querySelectorAll('nav button').forEach(b => {
+                b.classList.remove('active-step-tab');
+                b.classList.add('text-slate-400');
+            });
+            const activeTab = document.getElementById('tab-' + stepNum);
+            activeTab.classList.add('active-step-tab');
+            activeTab.classList.remove('text-slate-400');
+
+            // Update footer slide number equivalent
+            document.title = "סדנת נתונים - שלב " + stepNum;
+        }
+
+        function updatePrompts() {
+            const topic = document.getElementById('input-topic').value || "[הנושא]";
+            const time = document.getElementById('input-time').value || "[הזמן]";
+            
+            const p1 = document.getElementById('prompt-1');
+            p1.innerText = `אני בונה מערך נתונים בנושא ${topic} עבור ${time}. בצע מחקר עומק קצר והצע לי מהן 3 שאלות המחקר האבחוניות (למה משהו קורה?) שהכי חשוב לי לענות עליהן, ומה הישות הנכונה ביותר למדידה.`;
+        }
+
+        function copyPrompt(id) {
+            const text = document.getElementById(id).innerText;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            
+            // UI Feedback
+            const btnId = id.split('-')[1];
+            const originalText = id === 'prompt-1' ? "העתק" : "העתק";
+            const btn = event.currentTarget;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> הועתק!';
+            btn.classList.add('mint-bg', 'text-navy');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-regular fa-copy"></i> העתק';
+                btn.classList.remove('mint-bg', 'text-navy');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
